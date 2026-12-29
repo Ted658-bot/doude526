@@ -4,644 +4,386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07120e">
-<title>America Football Database</title>
+<meta name="theme-color" content="#071b16">
+<title>AMERICA FOOTBALL DATABASE</title>
 <style>
 :root {
-  --bg:#07120e;
-  --panel:#101f18;
-  --panel2:#15271e;
-  --green:#21d47a;
-  --muted:#91a99a;
-  --white:#f3fff7;
-  --line:#263b2e;
+  --bg:#071b16;
+  --panel:#102820;
+  --panel2:#15352b;
+  --green:#20d58a;
+  --white:#f3fff9;
+  --muted:#9ab6a9;
+  --border:#285043;
+  --red:#ff7777;
 }
-* {box-sizing:border-box}
-body {
-  margin:0;
-  background:var(--bg);
-  color:var(--white);
-  font-family:Arial,sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Arial,Helvetica,sans-serif;
 }
-header {
-  padding:20px 17px;
-  border-bottom:1px solid var(--line);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
+header{
+  padding:25px 18px;background:linear-gradient(135deg,#0d392a,#071b16);
+  border-bottom:1px solid var(--border);
 }
-.logo {
-  font-size:15px;
-  font-weight:900;
-  letter-spacing:.5px;
+.container{max-width:1100px;margin:auto;padding:0 16px}
+.brand{font-size:12px;letter-spacing:3px;color:var(--green);font-weight:bold}
+h1{font-size:clamp(25px,5vw,40px);margin:12px 0 7px}
+.subtitle{color:var(--muted);font-size:14px;line-height:1.5}
+nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button,.navbtn{
+  border:0;border-radius:10px;padding:12px 16px;
+  font-weight:bold;cursor:pointer;font-size:13px;
 }
-.logo span {color:var(--green)}
-.tag {
-  color:var(--green);
-  border:1px solid var(--green);
-  border-radius:20px;
-  padding:5px 9px;
-  font-size:10px;
+.navbtn{background:var(--panel2);color:var(--white)}
+.navbtn.active,.primary{background:var(--green);color:#062017}
+main{padding:25px 0 50px}
+.section{margin-bottom:25px}
+.section-title{font-size:19px;margin:0 0 13px}
+.panel{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:16px;padding:18px;margin-bottom:18px;
 }
-.hero {
-  padding:32px 18px;
-  background:linear-gradient(130deg,#123a27,#07120e 75%);
+.searchrow{display:flex;gap:10px;flex-wrap:wrap}
+input,select{
+  background:#071b16;color:white;border:1px solid var(--border);
+  border-radius:10px;padding:13px;font-size:15px;min-width:0;
 }
-.hero small {color:var(--green);letter-spacing:2px}
-.hero h1 {
-  font-size:34px;
-  line-height:1.1;
-  margin:12px 0;
+.searchrow input{flex:1;min-width:180px}
+input::placeholder{color:#829d90}
+button:disabled{opacity:.5;cursor:not-allowed}
+.notice{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px}
+.status{font-size:13px;color:var(--muted);margin:14px 0}
+.status.error{color:var(--red)}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));
+  gap:14px;
 }
-.hero p {color:#bdd0c2;line-height:1.6;font-size:13px}
-.stats {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  padding:15px;
+.player{
+  background:var(--panel);border:1px solid var(--border);
+  border-radius:15px;overflow:hidden;
 }
-.stat {
-  background:var(--panel);
-  border:1px solid var(--line);
-  padding:17px;
-  border-radius:12px;
+.player img{
+  width:100%;height:190px;object-fit:cover;background:#17382c;
 }
-.stat strong {
-  display:block;
-  color:var(--green);
-  font-size:25px;
+.player-body{padding:14px}
+.player h3{font-size:17px;margin:0 0 8px}
+.meta{font-size:12px;color:var(--muted);line-height:1.8}
+.tag{
+  display:inline-block;background:#174c38;color:#8fffc4;
+  border-radius:30px;padding:5px 9px;font-size:10px;
+  margin-bottom:9px;
 }
-.stat span {color:var(--muted);font-size:12px}
-main {padding:15px}
-.section-title {
-  font-size:19px;
-  margin:12px 0 15px;
+.actions{display:flex;gap:8px;margin-top:12px}
+.smallbtn{background:var(--panel2);color:white;padding:9px 11px}
+.pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:20px}
+.pagination span{font-size:13px;color:var(--muted)}
+.formgrid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;
 }
-.search {
-  width:100%;
-  padding:14px;
-  border-radius:9px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:white;
-  font-size:15px;
-  margin-bottom:12px;
+.formgrid input,.formgrid select{width:100%}
+.empty{
+  color:var(--muted);text-align:center;padding:30px 12px;
+  border:1px dashed var(--border);border-radius:14px;
 }
-.filters {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:9px;
+footer{
+  border-top:1px solid var(--border);padding:25px 15px;
+  color:var(--muted);font-size:12px;text-align:center;line-height:1.8;
 }
-select,input,button {
-  font-family:inherit;
-}
-.filters select, .form-control {
-  width:100%;
-  background:var(--panel);
-  border:1px solid var(--line);
-  color:white;
-  padding:12px;
-  border-radius:8px;
-  font-size:13px;
-}
-.players {
-  display:grid;
-  grid-template-columns:1fr;
-  gap:12px;
-  margin-top:16px;
-}
-.player {
-  display:flex;
-  align-items:center;
-  gap:13px;
-  padding:13px;
-  border:1px solid var(--line);
-  border-radius:12px;
-  background:var(--panel);
-}
-.avatar {
-  width:62px;
-  height:62px;
-  border-radius:10px;
-  background:var(--panel2);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:28px;
-  flex-shrink:0;
-}
-.player-info {flex:1;min-width:0}
-.player-info h3 {font-size:15px;margin:0 0 6px}
-.player-info p {
-  font-size:11px;
-  color:var(--muted);
-  margin:4px 0;
-}
-.position {
-  display:inline-block;
-  color:var(--green);
-  font-size:10px;
-  border:1px solid #285b3e;
-  padding:4px 7px;
-  border-radius:20px;
-}
-.view {
-  background:var(--green);
-  color:#06150d;
-  border:0;
-  padding:9px 11px;
-  border-radius:7px;
-  font-weight:bold;
-  font-size:11px;
-}
-button {cursor:pointer}
-.add-section {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:16px;
-  margin:25px 0;
-}
-.add-section input,.add-section select {
-  margin:6px 0 12px;
-}
-.add-section label {
-  display:block;
-  font-size:12px;
-  color:var(--muted);
-}
-.primary {
-  width:100%;
-  padding:14px;
-  background:var(--green);
-  color:#06150d;
-  border:0;
-  border-radius:8px;
-  font-weight:900;
-}
-.secondary {
-  background:var(--panel2);
-  color:white;
-  border:1px solid var(--line);
-  padding:11px;
-  border-radius:8px;
-}
-#profile {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:var(--bg);
-  z-index:10;
-  padding:20px;
-  overflow:auto;
-}
-#profile button {margin:10px 0}
-.profile-card {
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:13px;
-  padding:20px;
-  margin-top:20px;
-}
-.profile-avatar {
-  font-size:65px;
-  text-align:center;
-  padding:25px;
-}
-.profile-card h2 {text-align:center}
-.detail {
-  display:flex;
-  justify-content:space-between;
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-  font-size:13px;
-}
-.detail span:last-child {color:var(--green)}
-footer {
-  text-align:center;
-  padding:25px;
-  border-top:1px solid var(--line);
-  color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-}
-.empty {
-  text-align:center;
-  color:var(--muted);
-  padding:30px 10px;
-}
-.notice {
-  color:#d8bd76;
-  font-size:11px;
-  line-height:1.6;
+.hidden{display:none!important}
+@media(max-width:520px){
+  header{padding:22px 0}
+  .panel{padding:14px}
+  .player img{height:170px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">AFD <span>●</span> AMERICA FOOTBALL DATABASE</div>
-  <div class="tag">V1.0</div>
+ <div class="container">
+  <div class="brand">AFD • FOOTBALL DATA PROJECT</div>
+  <h1>AMERICA FOOTBALL<br>DATABASE</h1>
+  <div class="subtitle">Discover football players across North, Central and South America.</div>
+  <nav>
+   <button class="navbtn active" data-tab="search">Player Search</button>
+   <button class="navbtn" data-tab="saved">My Database</button>
+   <button class="navbtn" data-tab="add">Add Player</button>
+  </nav>
+ </div>
 </header>
 
-<section class="hero">
-  <small>THE FOOTBALL DATABASE</small>
-  <h1>DISCOVER<br>EVERY PLAYER.</h1>
-  <p>
-    Explore football players across North America,
-    Central America and South America.
-    One platform. All generations.
+<main class="container">
+
+<section id="searchTab" class="section">
+ <div class="panel">
+  <h2 class="section-title">Find a football player</h2>
+  <div class="searchrow">
+   <input id="searchInput" type="search" placeholder="Player name (minimum 4 letters)">
+   <button id="searchBtn" class="primary">SEARCH</button>
+  </div>
+  <p class="notice">
+   Search powered by API-Football. Enter at least 4 characters.
+   Available player coverage depends on the competitions and seasons in the provider's database.
   </p>
+  <div id="apiStatus" class="status">Ready to search.</div>
+ </div>
+
+ <div id="results" class="grid"></div>
+ <div id="pagination" class="pagination hidden">
+  <button id="prevBtn" class="smallbtn">Previous</button>
+  <span id="pageLabel">Page 1</span>
+  <button id="nextBtn" class="smallbtn">Next</button>
+ </div>
 </section>
 
-<section class="stats">
-  <div class="stat">
-    <strong id="total">0</strong>
-    <span>Players in database</span>
-  </div>
-  <div class="stat">
-    <strong id="countries">0</strong>
-    <span>Countries represented</span>
-  </div>
-  <div class="stat">
-    <strong>3</strong>
-    <span>American regions</span>
-  </div>
-  <div class="stat">
-    <strong>ALL</strong>
-    <span>Age categories</span>
-  </div>
+<section id="savedTab" class="section hidden">
+ <div class="panel">
+  <h2 class="section-title">My saved players</h2>
+  <p class="notice">Players saved here are stored in this browser on this device. They are not automatically shared with other visitors.</p>
+  <div id="savedPlayers" class="grid"></div>
+ </div>
 </section>
 
-<main>
-  <h2 class="section-title">PLAYER DATABASE ⚽</h2>
-
-  <input
-    class="search"
-    id="search"
-    placeholder="Search player by name..."
-    oninput="render()"
-  >
-
-  <div class="filters">
-    <select id="country" onchange="render()">
-      <option value="">All countries</option>
+<section id="addTab" class="section hidden">
+ <div class="panel">
+  <h2 class="section-title">Add a player manually</h2>
+  <form id="playerForm">
+   <div class="formgrid">
+    <input id="pName" placeholder="Full name" required>
+    <input id="pAge" type="number" min="1" max="60" placeholder="Age">
+    <input id="pNationality" placeholder="Nationality">
+    <input id="pClub" placeholder="Club / Team">
+    <select id="pPosition">
+     <option value="">Position</option>
+     <option>Goalkeeper</option>
+     <option>Defender</option>
+     <option>Midfielder</option>
+     <option>Forward</option>
+     <option>Winger</option>
     </select>
+    <input id="pPhoto" type="url" placeholder="Photo URL (optional)">
+   </div>
+   <button class="primary" style="margin-top:15px" type="submit">SAVE PLAYER</button>
+  </form>
+  <div id="formStatus" class="status"></div>
+ </div>
+</section>
 
-    <select id="position" onchange="render()">
-      <option value="">All positions</option>
-      <option>Goalkeeper</option>
-      <option>Defender</option>
-      <option>Midfielder</option>
-      <option>Forward</option>
-    </select>
-
-    <select id="age" onchange="render()">
-      <option value="">All ages</option>
-      <option value="U13">U13</option>
-      <option value="U15">U15</option>
-      <option value="U17">U17</option>
-      <option value="U20">U20</option>
-      <option value="Senior">Senior</option>
-    </select>
-
-    <select id="region" onchange="render()">
-      <option value="">All regions</option>
-      <option>North America</option>
-      <option>Central America</option>
-      <option>South America</option>
-    </select>
-  </div>
-
-  <div id="players" class="players"></div>
-
-  <section class="add-section">
-    <h2 class="section-title">ADD A PLAYER +</h2>
-    <p class="notice">
-      Add player information to your local database.
-      Only add information you have permission to publish.
-    </p>
-
-    <form id="addForm">
-      <label>Full name</label>
-      <input class="form-control" id="newName" required
-        placeholder="Player name">
-
-      <label>Country</label>
-      <select class="form-control" id="newCountry" required></select>
-
-      <label>Age</label>
-      <input class="form-control" id="newAge" type="number"
-        min="5" max="60" required placeholder="Player age">
-
-      <label>Position</label>
-      <select class="form-control" id="newPosition">
-        <option>Goalkeeper</option>
-        <option>Defender</option>
-        <option>Midfielder</option>
-        <option>Forward</option>
-      </select>
-
-      <label>Club</label>
-      <input class="form-control" id="newClub"
-        placeholder="Current club">
-
-      <label>Goals</label>
-      <input class="form-control" id="newGoals" type="number"
-        min="0" value="0">
-
-      <label>Assists</label>
-      <input class="form-control" id="newAssists" type="number"
-        min="0" value="0">
-
-      <button class="primary" type="submit">
-        ADD PLAYER TO DATABASE
-      </button>
-    </form>
-  </section>
 </main>
 
-<div id="profile">
-  <button class="secondary" onclick="closeProfile()">← BACK</button>
-  <div id="profileContent"></div>
-</div>
-
 <footer>
-  <strong>AMERICA FOOTBALL DATABASE</strong><br>
-  A platform dedicated to football talent across the Americas.<br>
-  © 2026 AFD — V1.0
+ <strong>AMERICA FOOTBALL DATABASE</strong><br>
+ Independent football data project • Version 1.1<br>
+ API profiles are provided by API-Football. Coverage is not guaranteed to include every player or competition.
 </footer>
 
 <script>
-const countries = {
-  "Haiti":"Central America",
-  "United States":"North America",
-  "Canada":"North America",
-  "Mexico":"North America",
-  "Guatemala":"Central America",
-  "Honduras":"Central America",
-  "El Salvador":"Central America",
-  "Nicaragua":"Central America",
-  "Costa Rica":"Central America",
-  "Panama":"Central America",
-  "Belize":"Central America",
-  "Cuba":"North America",
-  "Jamaica":"North America",
-  "Dominican Republic":"North America",
-  "Trinidad and Tobago":"North America",
-  "Bahamas":"North America",
-  "Barbados":"North America",
-  "Colombia":"South America",
-  "Brazil":"South America",
-  "Argentina":"South America",
-  "Uruguay":"South America",
-  "Chile":"South America",
-  "Peru":"South America",
-  "Ecuador":"South America",
-  "Venezuela":"South America",
-  "Bolivia":"South America",
-  "Paraguay":"South America",
-  "Guyana":"South America",
-  "Suriname":"South America"
-};
+const API_BASE = "https://afd-football-api.teddodley06.workers.dev";
 
-const demoPlayers = [
-  {
-    id:1,name:"Alex Demo",country:"Haiti",age:17,
-    position:"Forward",club:"Demo Academy",
-    goals:8,assists:4,emoji:"⚽",demo:true
-  },
-  {
-    id:2,name:"Jordan Sample",country:"United States",age:20,
-    position:"Midfielder",club:"Sample FC",
-    goals:5,assists:7,emoji:"⚽",demo:true
-  },
-  {
-    id:3,name:"Carlos Demo",country:"Brazil",age:24,
-    position:"Defender",club:"Demo Club",
-    goals:2,assists:1,emoji:"⚽",demo:true
-  },
-  {
-    id:4,name:"Luis Sample",country:"Mexico",age:15,
-    position:"Goalkeeper",club:"Sample Academy",
-    goals:0,assists:0,emoji:"🧤",demo:true
-  },
-  {
-    id:5,name:"Mateo Demo",country:"Argentina",age:19,
-    position:"Forward",club:"Demo FC",
-    goals:10,assists:3,emoji:"⚽",demo:true
-  },
-  {
-    id:6,name:"David Sample",country:"Canada",age:13,
-    position:"Midfielder",club:"Sample Youth",
-    goals:3,assists:5,emoji:"⚽",demo:true
+let currentPage = 1;
+let currentSearch = "";
+let totalPages = 1;
+let apiPlayers = [];
+
+const $ = id => document.getElementById(id);
+
+function getSaved(){
+  try {
+    return JSON.parse(localStorage.getItem("afd_players") || "[]");
+  } catch {
+    return [];
   }
-];
-
-let saved = [];
-try {
-  saved = JSON.parse(localStorage.getItem("afd_players")) || [];
-} catch(e) {
-  saved = [];
+}
+function setSaved(players){
+  localStorage.setItem("afd_players", JSON.stringify(players));
 }
 
-let players = [...demoPlayers,...saved];
-
-function getRegion(country) {
-  return countries[country] || "";
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[char]));
 }
 
-function getAgeGroup(age) {
-  if(age < 13) return "U13";
-  if(age < 15) return "U15";
-  if(age < 17) return "U17";
-  if(age < 20) return "U20";
-  return "Senior";
-}
-
-function setupCountries() {
-  const countrySelect = document.getElementById("country");
-  const newCountry = document.getElementById("newCountry");
-
-  Object.keys(countries).forEach(country => {
-    countrySelect.add(new Option(country,country));
-    newCountry.add(new Option(country,country));
+function showTab(tab){
+  ["search","saved","add"].forEach(name => {
+    $(name+"Tab").classList.toggle("hidden",name !== tab);
   });
-}
-
-function render() {
-  const query = document.getElementById("search").value.toLowerCase();
-  const country = document.getElementById("country").value;
-  const position = document.getElementById("position").value;
-  const age = document.getElementById("age").value;
-  const region = document.getElementById("region").value;
-
-  const filtered = players.filter(p => {
-    return (
-      p.name.toLowerCase().includes(query) &&
-      (!country || p.country === country) &&
-      (!position || p.position === position) &&
-      (!age || getAgeGroup(p.age) === age) &&
-      (!region || getRegion(p.country) === region)
-    );
+  document.querySelectorAll(".navbtn").forEach(btn => {
+    btn.classList.toggle("active",btn.dataset.tab === tab);
   });
-
-  document.getElementById("total").textContent = players.length;
-  document.getElementById("countries").textContent =
-    new Set(players.map(p=>p.country)).size;
-
-  const container = document.getElementById("players");
-  container.innerHTML = "";
-
-  if(!filtered.length) {
-    container.innerHTML =
-      '<div class="empty">No players found. Try another search.</div>';
-    return;
-  }
-
-  filtered.forEach(p => {
-    const card = document.createElement("div");
-    card.className = "player";
-
-    const avatar = document.createElement("div");
-    avatar.className = "avatar";
-    avatar.textContent = p.emoji || "⚽";
-
-    const info = document.createElement("div");
-    info.className = "player-info";
-
-    const title = document.createElement("h3");
-    title.textContent = p.name;
-
-    const countryLine = document.createElement("p");
-    countryLine.textContent = "🌎 " + p.country + " · " + p.age + " years";
-
-    const clubLine = document.createElement("p");
-    clubLine.textContent = p.club || "Club not provided";
-
-    const positionTag = document.createElement("span");
-    positionTag.className = "position";
-    positionTag.textContent = p.position;
-
-    if(p.demo) {
-      const demoTag = document.createElement("p");
-      demoTag.textContent = "DEMO PROFILE";
-      demoTag.style.color = "#d8bd76";
-      info.append(title,countryLine,clubLine,positionTag,demoTag);
-    } else {
-      info.append(title,countryLine,clubLine,positionTag);
-    }
-
-    const view = document.createElement("button");
-    view.className = "view";
-    view.textContent = "VIEW";
-    view.onclick = () => openProfile(p.id);
-
-    card.append(avatar,info,view);
-    container.append(card);
-  });
+  if(tab === "saved") renderSaved();
 }
-
-document.getElementById("addForm").addEventListener("submit",function(e) {
-  e.preventDefault();
-
-  const player = {
-    id:Date.now(),
-    name:document.getElementById("newName").value.trim(),
-    country:document.getElementById("newCountry").value,
-    age:Number(document.getElementById("newAge").value),
-    position:document.getElementById("newPosition").value,
-    club:document.getElementById("newClub").value.trim() || "Unknown",
-    goals:Number(document.getElementById("newGoals").value) || 0,
-    assists:Number(document.getElementById("newAssists").value) || 0,
-    emoji:"⚽",
-    demo:false
-  };
-
-  if(!player.name || !countries[player.country] ||
-     player.age < 5 || player.age > 60) {
-    alert("Please enter valid player information.");
-    return;
-  }
-
-  players.push(player);
-  saved.push(player);
-  localStorage.setItem("afd_players",JSON.stringify(saved));
-
-  this.reset();
-  document.getElementById("newGoals").value = 0;
-  document.getElementById("newAssists").value = 0;
-
-  render();
-  alert("Player added successfully!");
-  window.scrollTo({top:0,behavior:"smooth"});
+document.querySelectorAll(".navbtn").forEach(btn => {
+  btn.addEventListener("click",() => showTab(btn.dataset.tab));
 });
 
-function openProfile(id) {
-  const p = players.find(x=>x.id===id);
-  if(!p) return;
+function playerCard(p,source){
+  const name = escapeHTML(p.name || "Unknown player");
+  const nationality = escapeHTML(p.nationality || "Not provided");
+  const age = p.age ? escapeHTML(p.age) : "Not provided";
+  const photo = escapeHTML(p.photo || "");
+  const id = escapeHTML(p.id ?? "");
+  const local = source === "local";
 
-  const content = document.getElementById("profileContent");
-  content.innerHTML = "";
+  return `
+  <article class="player">
+   <img src="${photo || "https://placehold.co/500x400/15352b/ffffff?text=Football+Player"}"
+    alt="${name}" loading="lazy"
+    onerror="this.src='https://placehold.co/500x400/15352b/ffffff?text=No+Photo'">
+   <div class="player-body">
+    <span class="tag">${local ? "MY DATABASE" : "API-FOOTBALL PROFILE"}</span>
+    <h3>${name}</h3>
+    <div class="meta">
+     Age: ${age}<br>
+     Nationality: ${nationality}
+     ${local ? `<br>Club: ${escapeHTML(p.club || "Not provided")}<br>Position: ${escapeHTML(p.position || "Not provided")}` : ""}
+     ${!local && p.height ? `<br>Height: ${escapeHTML(p.height)}` : ""}
+     ${!local && p.weight ? `<br>Weight: ${escapeHTML(p.weight)}` : ""}
+    </div>
+    <div class="actions">
+     <button class="smallbtn" onclick="saveApiPlayer('${id}')">Save</button>
+    </div>
+   </div>
+  </article>`;
+}
 
-  const card = document.createElement("div");
-  card.className = "profile-card";
+async function searchPlayers(page=1){
+  const search = $("searchInput").value.trim();
 
-  const avatar = document.createElement("div");
-  avatar.className = "profile-avatar";
-  avatar.textContent = p.emoji || "⚽";
-
-  const name = document.createElement("h2");
-  name.textContent = p.name;
-
-  const subtitle = document.createElement("p");
-  subtitle.style.textAlign = "center";
-  subtitle.style.color = "#91a99a";
-  subtitle.textContent = p.country + " · " + getRegion(p.country);
-
-  card.append(avatar,name,subtitle);
-
-  const details = [
-    ["Age",p.age+" years"],
-    ["Category",getAgeGroup(p.age)],
-    ["Position",p.position],
-    ["Club",p.club],
-    ["Goals",p.goals],
-    ["Assists",p.assists],
-    ["Region",getRegion(p.country)]
-  ];
-
-  details.forEach(item => {
-    const row = document.createElement("div");
-    row.className = "detail";
-    const left = document.createElement("span");
-    left.textContent = item[0];
-    const right = document.createElement("span");
-    right.textContent = item[1];
-    row.append(left,right);
-    card.append(row);
-  });
-
-  if(p.demo) {
-    const note = document.createElement("p");
-    note.className = "notice";
-    note.textContent = "This is a demonstration profile, not verified real-player data.";
-    card.append(note);
+  if(search.length < 4){
+    $("apiStatus").textContent = "Please enter at least 4 characters.";
+    $("apiStatus").className = "status error";
+    return;
   }
 
-  content.append(card);
-  document.getElementById("profile").style.display = "block";
+  currentSearch = search;
+  currentPage = page;
+  $("searchBtn").disabled = true;
+  $("apiStatus").textContent = "Searching API-Football...";
+  $("apiStatus").className = "status";
+  $("results").innerHTML = "";
+  $("pagination").classList.add("hidden");
+
+  try{
+    const url = `${API_BASE}/players?search=${encodeURIComponent(search)}&page=${page}`;
+    const response = await fetch(url);
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(typeof data.error === "string" ? data.error : "API request failed.");
+    }
+
+    apiPlayers = data.results || [];
+    totalPages = Number(data.paging?.total || 1);
+
+    if(apiPlayers.length === 0){
+      $("apiStatus").textContent = "No players found for this search.";
+      $("results").innerHTML = '<div class="empty">No player profiles found. Try another name.</div>';
+      return;
+    }
+
+    $("apiStatus").textContent = `${apiPlayers.length} player profile(s) found. Source: API-Football.`;
+    $("results").innerHTML = apiPlayers.map(p => playerCard(p,"api")).join("");
+
+    $("pagination").classList.remove("hidden");
+    $("pageLabel").textContent = `Page ${currentPage} of ${totalPages}`;
+    $("prevBtn").disabled = currentPage <= 1;
+    $("nextBtn").disabled = currentPage >= totalPages;
+
+  }catch(error){
+    $("apiStatus").textContent = "Error: " + error.message;
+    $("apiStatus").className = "status error";
+  }finally{
+    $("searchBtn").disabled = false;
+  }
 }
 
-function closeProfile() {
-  document.getElementById("profile").style.display = "none";
+$("searchBtn").addEventListener("click",() => searchPlayers(1));
+$("searchInput").addEventListener("keydown",e => {
+  if(e.key === "Enter") searchPlayers(1);
+});
+$("prevBtn").addEventListener("click",() => {
+  if(currentPage > 1) searchPlayers(currentPage-1);
+});
+$("nextBtn").addEventListener("click",() => {
+  if(currentPage < totalPages) searchPlayers(currentPage+1);
+});
+
+function saveApiPlayer(id){
+  const p = apiPlayers.find(x => String(x.id) === String(id));
+  if(!p) return;
+
+  const saved = getSaved();
+  if(saved.some(x => String(x.apiId) === String(p.id))){
+    alert("This player is already saved.");
+    return;
+  }
+
+  saved.push({
+    apiId:p.id,
+    name:p.name,
+    age:p.age,
+    nationality:p.nationality,
+    height:p.height,
+    weight:p.weight,
+    photo:p.photo,
+    source:"API-Football"
+  });
+  setSaved(saved);
+  alert("Player saved in your local database!");
 }
 
-setupCountries();
-render();
+function renderSaved(){
+  const players = getSaved();
+  $("savedPlayers").innerHTML = players.length
+    ? players.map((p,i) => `
+      <article class="player">
+       <img src="${escapeHTML(p.photo || "https://placehold.co/500x400/15352b/ffffff?text=Football+Player")}"
+        alt="${escapeHTML(p.name)}"
+        onerror="this.src='https://placehold.co/500x400/15352b/ffffff?text=No+Photo'">
+       <div class="player-body">
+        <span class="tag">${escapeHTML(p.source || "MANUAL ENTRY")}</span>
+        <h3>${escapeHTML(p.name)}</h3>
+        <div class="meta">Age: ${escapeHTML(p.age || "Not provided")}<br>
+        Nationality: ${escapeHTML(p.nationality || "Not provided")}<br>
+        Club: ${escapeHTML(p.club || "Not provided")}<br>
+        Position: ${escapeHTML(p.position || "Not provided")}</div>
+        <button class="smallbtn" style="margin-top:12px" onclick="deletePlayer(${i})">Delete</button>
+       </div>
+      </article>`).join("")
+    : '<div class="empty">Your database is empty. Search and save a player or add one manually.</div>';
+}
+
+function deletePlayer(index){
+  if(!confirm("Delete this player from your local database?")) return;
+  const players = getSaved();
+  players.splice(index,1);
+  setSaved(players);
+  renderSaved();
+}
+
+$("playerForm").addEventListener("submit",e => {
+  e.preventDefault();
+  const player = {
+    name:$("pName").value.trim(),
+    age:$("pAge").value,
+    nationality:$("pNationality").value.trim(),
+    club:$("pClub").value.trim(),
+    position:$("pPosition").value,
+    photo:$("pPhoto").value.trim(),
+    source:"Manual entry"
+  };
+
+  if(!player.name) return;
+
+  const saved = getSaved();
+  saved.push(player);
+  setSaved(saved);
+  $("playerForm").reset();
+  $("formStatus").textContent = "Player added successfully to this browser!";
+  $("formStatus").className = "status";
+});
 </script>
-
 </body>
 </html>
